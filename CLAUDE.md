@@ -16,9 +16,10 @@ Deployment happens automatically via GitHub Pages on push to `main`.
 
 **Pages:** Six standalone HTML files, each self-contained with its own `<head>`, navbar, content, and footer:
 - `index.html` — redirect to `home.html`
+- `projects.html` — redirect to `les-duchesses.html` (old address, kept so existing links work)
 - `home.html` — landing page with hero section
-- `biography.html` — professional background
-- `projects.html` — ensemble and collaboration details
+- `biography.html` — professional background, music collaborations and opera projects
+- `les-duchesses.html` — ensemble "Les Duchesses", text in French and English
 - `concerts.html` — upcoming and past concert listings
 - `media.html` — tabbed interface (videos, photo gallery, posters)
 - `contact.html` — contact form (submits to FormBold)
