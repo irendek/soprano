@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Static portfolio website for soprano Irina Kalderon. Deployed via GitHub Pages at `irina.kalderon.libal.info`. No build step, no package manager, no server-side code — pure HTML/CSS served directly.
+Static portfolio website for soprano Irina Kalderon. Deployed via GitHub Pages at `irina.kalderon.music`. No build step, no package manager, no server-side code — pure HTML/CSS served directly.
 
 ## Development
 

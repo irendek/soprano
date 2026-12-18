@@ -27,7 +27,7 @@ CONCERTS_HTML = os.path.join(BASE_DIR, "concerts.html")
 HOME_HTML = os.path.join(BASE_DIR, "home.html")
 MEDIA_HTML = os.path.join(BASE_DIR, "media.html")
 
-SITE_URL = "https://irina.kalderon.libal.info"
+SITE_URL = "https://irina.kalderon.music"
 
 # ── Month dictionaries (French + English) ──────────────────────────────
 
