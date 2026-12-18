@@ -111,6 +111,12 @@
       font-size: 1.18rem;
       margin-bottom: 0.5rem;
     }
+    .hero-text .hero-motto {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.6rem;
+      color: var(--main-text);
+    }
     .hero-text .text-muted {
       color: var(--secondary-text) !important;
       font-size: 1rem;
