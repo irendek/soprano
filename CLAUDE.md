@@ -15,9 +15,9 @@ Deployment happens automatically via GitHub Pages on push to `main`.
 ## Architecture
 
 **Pages:** Six standalone HTML files, each self-contained with its own `<head>`, navbar, content, and footer:
-- `index.html` — redirect to `home.html`
+- `index.html` — landing page with hero section, served at the bare address. Link to it as `./`
 - `projects.html` — redirect to `les-duchesses.html` (old address, kept so existing links work)
-- `home.html` — landing page with hero section
+- `home.html` — redirect to `./` (old address of the landing page, kept so existing links work)
 - `biography.html` — professional background, music collaborations and opera projects
 - `les-duchesses.html` — ensemble "Les Duchesses", text in French and English
 - `concerts.html` — upcoming and past concert listings
@@ -56,7 +56,7 @@ python3 manage.py <command>
 
 **Commands:**
 - `concert` — Add a new upcoming concert (interactive prompts for title, date, time, location, venue, description, ticket URL). Inserts card chronologically and adds JSON-LD.
-- `highlight` — Update the hero highlight image on `home.html` to the highest-numbered `assets/photos/highlight*.{jpg,png,webp}` file.
+- `highlight` — Update the hero highlight image on `index.html` to the highest-numbered `assets/photos/highlight*.{jpg,png,webp}` file.
 - `change` — Edit an existing concert (upcoming or past). Lists all concerts, prompts for field changes, updates HTML and JSON-LD.
 - `photos` — Detect new gallery photos and posters not yet linked in `media.html`. Prompts for title/description for gallery photos; posters are auto-added.
 - `video` — Add a YouTube video to `media.html`. Extracts video ID, checks for duplicates, inserts at top of videos section.

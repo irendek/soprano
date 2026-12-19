@@ -24,7 +24,7 @@ from typing import Optional
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CONCERTS_HTML = os.path.join(BASE_DIR, "concerts.html")
-HOME_HTML = os.path.join(BASE_DIR, "home.html")
+HOME_HTML = os.path.join(BASE_DIR, "index.html")
 MEDIA_HTML = os.path.join(BASE_DIR, "media.html")
 
 SITE_URL = "https://irina.kalderon.music"
@@ -386,7 +386,7 @@ def post_edit_validation(path):
     if basename == "concerts.html":
         markers = ["UPCOMING_START", "UPCOMING_END", "PAST_START", "PAST_END",
                     "JSONLD_START", "JSONLD_END"]
-    elif basename == "home.html":
+    elif basename == "index.html":
         markers = ["HIGHLIGHT_START", "HIGHLIGHT_END"]
     elif basename == "media.html":
         markers = ["VIDEOS_START", "VIDEOS_END", "PHOTOS_START", "PHOTOS_END",
@@ -493,7 +493,7 @@ def cmd_concert():
 # ── Command: highlight ──────────────────────────────────────────────────
 
 def cmd_highlight():
-    """Update the hero highlight image on home.html."""
+    """Update the hero highlight image on index.html."""
     print("=== Update Highlight Image ===\n")
 
     photos_dir = os.path.join(BASE_DIR, "assets", "photos")
