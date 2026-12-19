@@ -19,7 +19,10 @@ import re
 import shutil
 import subprocess
 import sys
+import urllib.parse
+import urllib.request
 from dataclasses import dataclass, field
+from html import escape
 from typing import Optional
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -775,6 +778,16 @@ def cmd_photos():
 
 # ── Command: video ──────────────────────────────────────────────────────
 
+def fetch_video_title(video_id):
+    """Return the video's title from YouTube, or "" if it cannot be read."""
+    watch = urllib.parse.quote(f"https://www.youtube.com/watch?v={video_id}", safe="")
+    try:
+        with urllib.request.urlopen(f"https://www.youtube.com/oembed?format=json&url={watch}", timeout=10) as r:
+            return " ".join(json.load(r)["title"].split())
+    except (OSError, ValueError, KeyError):
+        return ""
+
+
 def cmd_video():
     """Add a YouTube video to media.html."""
     print("=== Add YouTube Video ===\n")
@@ -810,14 +823,23 @@ def cmd_video():
         print(f"Video {video_id} is already on the page.")
         return
 
+    # The title is shown under the video and tells search engines what is performed
+    suggested = fetch_video_title(video_id)
+    title = input(f"Title under the video [{suggested}]: ").strip() or suggested
+    if not title:
+        print("Title is required.")
+        return
+    label = escape(title)
+
     video_html = f"""
           <div class="col-md-4">
             <div class="ratio ratio-16x9">
-              <button type="button" class="yt-facade" data-yt="{video_id}" aria-label="Play video">
-                <img src="https://i.ytimg.com/vi/{video_id}/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+              <button type="button" class="yt-facade" data-yt="{video_id}" aria-label="Play video: {label}">
+                <img src="https://i.ytimg.com/vi/{video_id}/hqdefault.jpg" alt="Irina Kalderon, {label}" loading="lazy" decoding="async">
                 <span class="yt-play" aria-hidden="true"></span>
               </button>
             </div>
+            <div class="yt-title">{escape(title, quote=False)}</div>
           </div>"""
 
     # Insert at top of videos section (newest first)
