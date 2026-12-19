@@ -12,6 +12,14 @@ There is no build, lint, or test process. Edit `.html` and `.css` files directly
 
 Deployment happens automatically via GitHub Pages on push to `main`.
 
+## Search engines
+
+- `https://irina.kalderon.music/` is the only address that search engines should list. It is served from the repository `irendek/soprano`, which must be this folder's `origin`.
+- The earlier address `irina.kalderon.libal.info` is served from `shaolintl/sopran` and only redirects here. Never publish the site's pages there, because two copies compete in search results.
+- Every page needs its own title, description and canonical URL under `irina.kalderon.music`.
+- Every video needs its title in the page. `manage.py video` adds it.
+- In the event data of a concert, give the date without a time when the start time is unknown.
+
 ## Architecture
 
 **Pages:** Six standalone HTML files, each self-contained with its own `<head>`, navbar, content, and footer:
@@ -59,7 +67,7 @@ python3 manage.py <command>
 - `highlight` — Update the hero highlight image on `index.html` to the highest-numbered `assets/photos/highlight*.{jpg,png,webp}` file.
 - `change` — Edit an existing concert (upcoming or past). Lists all concerts, prompts for field changes, updates HTML and JSON-LD.
 - `photos` — Detect new gallery photos and posters not yet linked in `media.html`. Prompts for title/description for gallery photos; posters are auto-added.
-- `video` — Add a YouTube video to `media.html`. Extracts video ID, checks for duplicates, inserts at top of videos section.
+- `video` — Add a YouTube video to `media.html`. Extracts video ID, checks for duplicates, reads the title from YouTube, inserts at top of videos section.
 - `push` — Show `git status`/diff, prompt for commit message, then `git add -A && git commit && git push origin main`.
 
 **Auto-archive:** Every command that touches `concerts.html` automatically moves expired upcoming concerts to the past section.
